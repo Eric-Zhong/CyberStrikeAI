@@ -1,0 +1,48 @@
+# .understandignore — scoped analysis: Go backend + React frontend source + root config/docs
+# Syntax: gitignore globs. Everything is excluded by default; only the paths below are re-included.
+
+# Exclude everything, then re-include the selected scope.
+/*
+
+# Go backend entry points and implementation
+!/cmd/
+!/internal/
+
+# Frontend source only (exclude build artifacts, tests fixtures, static assets)
+!/web/
+/web/*
+!/web/frontend/
+/web/frontend/*
+!/web/frontend/src/
+
+# Root-level configuration, docs and manifests
+!/*.md
+!/*.txt
+!/*.yaml
+!/*.yml
+!/*.json
+!/*.toml
+!/*.mod
+!/*.sum
+!/*.sh
+!/.dockerignore
+!/.env.example
+!/Dockerfile
+!/LICENSE
+!/requirements.txt
+!/run.sh
+!/upgrade.sh
+!/config.example.yaml
+
+# Do not include local secrets / runtime data even if present at root
+/config.yaml
+/config.local.yaml
+.env
+*.pem
+*.key
+*.crt
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
