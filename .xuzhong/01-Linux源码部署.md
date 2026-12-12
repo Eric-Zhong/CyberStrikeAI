@@ -32,6 +32,8 @@ sudo yum install -y git python3 python3-devel python3-pip curl ca-certificates s
 # Go 见 https://go.dev/dl/
 ```
 
+> ✅sudo yum install -y git python3 python3-devel python3-pip curl ca-certificates sqlite gcc
+
 > yum 源自带的 `python3` 常低于 3.10（CentOS 7 为 3.6、RHEL 8 为 3.9），无法满足 `run.sh` 的检查。建议按下方「安装 uv」用 uv 装一个 3.12 解释器并链接到 PATH；不要只依赖系统包。
 
 ### 安装 Go（>=1.26.11）
@@ -46,6 +48,12 @@ curl -fsSLO https://go.dev/dl/go1.27.5.linux-amd64.tar.gz
 sudo rm -rf /usr/local/go
 sudo tar -C /usr/local -xzf go1.27.5.linux-amd64.tar.gz
 ```
+> ✅curl -fsSLO https://go.dev/dl/go1.27.5.linux-amd64.tar.gz
+
+> ✅sudo rm -rf /usr/local/go
+
+> ✅sudo tar -C /usr/local -xzf go1.27.5.linux-amd64.tar.gz
+
 
 写入 PATH，**二选一**（见下方说明）：
 
@@ -55,6 +63,9 @@ sudo tar -C /usr/local -xzf go1.27.5.linux-amd64.tar.gz
 echo 'export PATH=$PATH:/usr/local/go/bin' | sudo tee /etc/profile.d/go.sh
 source /etc/profile.d/go.sh            # 当前 shell 立即生效
 ```
+> ✅echo 'export PATH=$PATH:/usr/local/go/bin' | sudo tee /etc/profile.d/go.sh
+
+> ✅source /etc/profile.d/go.sh
 
 **方式 2 — 仅当前用户**（交互式非登录 shell 也能加载）
 
@@ -111,6 +122,10 @@ nvm install 22        # 安装 22.x 最新补丁版（满足 >=22.19.0）
 nvm use 22
 ```
 
+> ✅curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.41.0/install.sh | bash
+
+> ✅nvm install 24
+
 安装脚本会把加载 nvm 的配置写入 `~/.bashrc`、`~/.bash_profile`、`~/.bash_login`、`~/.zshrc` 或 `~/.profile` 中的一个（取决于你的 shell 和发行版）。如果 `command -v nvm` 没有输出：**优先关闭当前终端、重新打开一个**再试；或按实际 shell 手动加载对应文件（bash：`source ~/.bashrc`；zsh：`source ~/.zshrc`；登录 shell 可能是 `source ~/.bash_profile`）。若脚本写错了文件，可设置 `PROFILE=/正确/路径` 后重跑安装脚本。
 
 注意：nvm 安装的 node/npm 位于 `$HOME/.nvm/versions/node/v22.x.x/bin`。systemd 不读取交互式 shell 的 PATH，因此第 5 节的 unit 必须把该路径写进 `Environment=PATH`；NodeSource 装在 `/usr/bin`，默认 PATH 已包含，无需额外处理。
@@ -125,6 +140,8 @@ nvm use 22
 curl -LsSf https://astral.sh/uv/install.sh | sh
 source "$HOME/.local/bin/env"   # 或按脚本提示重开终端
 ```
+
+> ✅curl -LsSf https://astral.sh/uv/install.sh | sh
 
 **方式 B — 已有 pip 时直接安装**
 
@@ -213,6 +230,10 @@ go build -o cyberstrike-ai ./cmd/server
 ./cyberstrike-ai -config config.yaml --https
 ```
 
+> ✅go env -w GOPROXY=https://goproxy.cn,direct
+
+> ✅bash scripts/build-pi-runtime.sh
+
 Pi 运行时采用源码指纹缓存：构建产物位于 `runtime/pi/.builds/<fingerprint>/dist/worker.js`，服务启动时会做 readiness 检查（见 `internal/agentruntime/startup.go`）。若报 `Pi requires Node.js >=22.19` 或 readiness failed，先升级 Node.js 再重新执行 `scripts/build-pi-runtime.sh`。
 
 > `angr` 等重型 Python 分析依赖在 `requirements.txt` 中被注释掉；若手动启用，安装失败通常是缺少 Rust 编译器，不影响主体服务启动。
@@ -230,6 +251,10 @@ uv python install 3.12
 ln -sf "$(uv python find 3.12)" ~/.local/bin/python3   # 确保 ~/.local/bin 在 PATH 中
 python3 --version    # 3.12.x
 ```
+
+> ✅uv python install 3.12
+
+> ✅ln -sf "$(uv python find 3.12)" ~/.local/bin/python3   # 确保 ~/.local/bin 在 PATH 
 
 这样 `run.sh`、`tools/*.yaml` 中的 `command: "python3"` 都无需改动。
 
