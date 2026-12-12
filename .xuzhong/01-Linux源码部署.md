@@ -6,13 +6,13 @@
 
 ## 1. 环境与依赖
 
-| 依赖 | 版本要求 | 说明 |
-| --- | --- | --- |
-| Go | `1.26.11` 及以上（见 `go.mod`） | 编译后端服务与 Pi 运行时构建器 |
-| Node.js 与 npm | Node.js `>=22.19.0`（见 `runtime/pi/package.json`） | 构建并运行 Pi Worker；低于此版本会在构建/启动时直接报错 |
-| Python | `3.10+`，且包含 `venv` | 安装 Python 工具依赖；`run.sh` 会检查。也可用 `uv` 管理，见 [第 4 节](#4-手动分步部署便于理解与排错) |
-| Git | 在 `PATH` 中 | 克隆源码、使用 Web 端一键更新 |
-| SQLite | 可选 | 仅在线备份时需要命令行 `sqlite3`；程序默认使用文件数据库，无需独立服务 |
+| 依赖           | 版本要求                                                | 说明                                                                                                    |
+| -------------- | ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| Go             | `1.26.11` 及以上（见 `go.mod`）                     | 编译后端服务与 Pi 运行时构建器                                                                          |
+| Node.js 与 npm | Node.js `>=22.19.0`（见 `runtime/pi/package.json`） | 构建并运行 Pi Worker；低于此版本会在构建/启动时直接报错                                                 |
+| Python         | `3.10+`，且包含 `venv`                              | 安装 Python 工具依赖；`run.sh` 会检查。也可用 `uv` 管理，见 [第 4 节](#4-手动分步部署便于理解与排错) |
+| Git            | 在 `PATH` 中                                          | 克隆源码、使用 Web 端一键更新                                                                           |
+| SQLite         | 可选                                                    | 仅在线备份时需要命令行 `sqlite3`；程序默认使用文件数据库，无需独立服务                                |
 
 安全工具（`nmap`、`sqlmap`、`nuclei` 等）**不会被仓库自动安装**。`tools/` 中只有工具配方 YAML，实际命令需自行安装并加入 `PATH`。模型侧至少需要准备一个支持 Tool Calling 的模型渠道。
 
@@ -48,12 +48,12 @@ curl -fsSLO https://go.dev/dl/go1.27.5.linux-amd64.tar.gz
 sudo rm -rf /usr/local/go
 sudo tar -C /usr/local -xzf go1.27.5.linux-amd64.tar.gz
 ```
+
 > ✅curl -fsSLO https://go.dev/dl/go1.27.5.linux-amd64.tar.gz
 
 > ✅sudo rm -rf /usr/local/go
 
 > ✅sudo tar -C /usr/local -xzf go1.27.5.linux-amd64.tar.gz
-
 
 写入 PATH，**二选一**（见下方说明）：
 
@@ -63,6 +63,7 @@ sudo tar -C /usr/local -xzf go1.27.5.linux-amd64.tar.gz
 echo 'export PATH=$PATH:/usr/local/go/bin' | sudo tee /etc/profile.d/go.sh
 source /etc/profile.d/go.sh            # 当前 shell 立即生效
 ```
+
 > ✅echo 'export PATH=$PATH:/usr/local/go/bin' | sudo tee /etc/profile.d/go.sh
 
 > ✅source /etc/profile.d/go.sh
@@ -234,6 +235,14 @@ go build -o cyberstrike-ai ./cmd/server
 
 > ✅bash scripts/build-pi-runtime.sh
 
+> ✅go mod download
+
+> ✅go build -o cyberstrike-ai ./cmd/server
+
+> ✅`./cyberstrike-ai`
+
+
+
 Pi 运行时采用源码指纹缓存：构建产物位于 `runtime/pi/.builds/<fingerprint>/dist/worker.js`，服务启动时会做 readiness 检查（见 `internal/agentruntime/startup.go`）。若报 `Pi requires Node.js >=22.19` 或 readiness failed，先升级 Node.js 再重新执行 `scripts/build-pi-runtime.sh`。
 
 > `angr` 等重型 Python 分析依赖在 `requirements.txt` 中被注释掉；若手动启用，安装失败通常是缺少 Rust 编译器，不影响主体服务启动。
@@ -254,16 +263,16 @@ python3 --version    # 3.12.x
 
 > ✅uv python install 3.12
 
-> ✅ln -sf "$(uv python find 3.12)" ~/.local/bin/python3   # 确保 ~/.local/bin 在 PATH 
+> ✅ln -sf "$(uv python find 3.12)" /bin/python3
 
 这样 `run.sh`、`tools/*.yaml` 中的 `command: "python3"` 都无需改动。
 
 **B. 用 uv 替代 venv + pip 装依赖 —— 可行，但要适配三处硬编码**
 
-| 位置 | 硬编码内容 |
-| --- | --- |
-| `run.sh:144-152` | `python3 -m venv "$VENV_DIR"`，目录固定为项目根的 `venv/` |
-| `run.sh:167-231` | `pip install --index-url ... -r requirements.txt` |
+| 位置                                                                                 | 硬编码内容                                                                 |
+| ------------------------------------------------------------------------------------ | -------------------------------------------------------------------------- |
+| `run.sh:144-152`                                                                   | `python3 -m venv "$VENV_DIR"`，目录固定为项目根的 `venv/`              |
+| `run.sh:167-231`                                                                   | `pip install --index-url ... -r requirements.txt`                        |
 | `tools/install-python-package.yaml:47,54`、`tools/execute-python-script.yaml:47` | `python3 -m venv` + `source "$ENV_DIR/bin/activate"` + `pip install` |
 
 两个关键约束：
@@ -406,25 +415,25 @@ sqlite3 "$backup_dir/conversations.db" 'PRAGMA integrity_check;'
 
 ## 10. 常见问题
 
-| 现象 | 原因与处理 |
-| --- | --- |
-| `Pi requires Node.js >=22.19` | Node.js 版本过低或 systemd `PATH` 中没有 node；升级 Node.js 并重跑 `scripts/build-pi-runtime.sh` |
-| `Go not found` / go.mod 版本不满足 | 安装 Go `1.26.11+`；国内可 `go env -w GOPROXY=https://goproxy.cn,direct` |
-| pip 安装 angr 失败 | 需要 Rust 编译器；该依赖可选，不影响主体服务 |
-| 浏览器提示证书不安全 | 自签证书正常现象；生产改用真实证书或前置反向代理 |
-| Agent 一直不输出、结束才一次性显示 | 反向代理开启了缓冲；设置 `proxy_buffering off` |
-| 终端 / WebSocket 连不上 | 检查 `Upgrade` 与 `Connection "upgrade"` 头是否正确转发 |
-| 308 跳转循环 | 应用内 TLS 与代理回源协议不一致；关闭应用 TLS 或统一回源为 HTTPS |
+| 现象                                 | 原因与处理                                                                                           |
+| ------------------------------------ | ---------------------------------------------------------------------------------------------------- |
+| `Pi requires Node.js >=22.19`      | Node.js 版本过低或 systemd `PATH` 中没有 node；升级 Node.js 并重跑 `scripts/build-pi-runtime.sh` |
+| `Go not found` / go.mod 版本不满足 | 安装 Go `1.26.11+`；国内可 `go env -w GOPROXY=https://goproxy.cn,direct`                         |
+| pip 安装 angr 失败                   | 需要 Rust 编译器；该依赖可选，不影响主体服务                                                         |
+| 浏览器提示证书不安全                 | 自签证书正常现象；生产改用真实证书或前置反向代理                                                     |
+| Agent 一直不输出、结束才一次性显示   | 反向代理开启了缓冲；设置 `proxy_buffering off`                                                     |
+| 终端 / WebSocket 连不上              | 检查 `Upgrade` 与 `Connection "upgrade"` 头是否正确转发                                          |
+| 308 跳转循环                         | 应用内 TLS 与代理回源协议不一致；关闭应用 TLS 或统一回源为 HTTPS                                     |
 
 ## 11. 与 Docker 部署的差异
 
-| 项目 | 源码部署（本文） | Docker Compose |
-| --- | --- | --- |
-| 宿主机依赖 | 需自行安装 Go / Node.js / Python | 镜像内已包含，宿主机只需 Docker |
-| 安全工具 | 需自行安装到 `PATH` | 可选 kali 档位预装常见 CLI |
-| 数据位置 | 项目目录内 `config.yaml`、`data/` 等（路径按配置） | 默认映射到宿主机 `./docker-data/` |
-| 进程托管 | systemd 或前台 `run.sh` | `docker compose up -d` |
-| 一键更新 | `./cyberstrike-ai -update` / `upgrade.sh` | 拉取新镜像并重建容器 |
+| 项目       | 源码部署（本文）                                       | Docker Compose                      |
+| ---------- | ------------------------------------------------------ | ----------------------------------- |
+| 宿主机依赖 | 需自行安装 Go / Node.js / Python                       | 镜像内已包含，宿主机只需 Docker     |
+| 安全工具   | 需自行安装到 `PATH`                                  | 可选 kali 档位预装常见 CLI          |
+| 数据位置   | 项目目录内 `config.yaml`、`data/` 等（路径按配置） | 默认映射到宿主机 `./docker-data/` |
+| 进程托管   | systemd 或前台 `run.sh`                              | `docker compose up -d`            |
+| 一键更新   | `./cyberstrike-ai -update` / `upgrade.sh`          | 拉取新镜像并重建容器                |
 
 ## 参考
 
