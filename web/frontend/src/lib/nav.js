@@ -9,6 +9,9 @@ import {
 
 export const NAV_TREE = [
     { id: 'dashboard', i18n: 'nav.dashboard', fallback: '仪表盘', icon: IconHome },
+    { id: 'dashboard2', i18n: 'nav.dashboard', fallback: '仪表盘', icon: IconHome },
+    { id: 'dashboard3', i18n: 'nav.dashboard', fallback: '仪表盘', icon: IconHome },
+    { id: 'dashboard4', i18n: 'nav.dashboard', fallback: '仪表盘', icon: IconHome },
     { id: 'chat', i18n: 'nav.chat', fallback: '对话', icon: IconComment },
     { id: 'deep-assessments', i18n: 'nav.deepAssessments', fallback: '深度测评', icon: IconArticle },
     {

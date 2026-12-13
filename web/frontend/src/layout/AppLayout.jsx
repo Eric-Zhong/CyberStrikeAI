@@ -326,11 +326,11 @@ export default function AppLayout() {
     const navNode = (
         <div className={`cs-sidebar-inner ${compact ? 'is-compact' : ''}`}>
             <Button className="cs-brand" theme="borderless" type="tertiary" onClick={() => navigate('/dashboard')}
-                aria-label="CyberStrikeAI" aria-describedby={version ? versionId : undefined}>
+                aria-label="DragonAI" aria-describedby={version ? versionId : undefined}>
                 <img src="/static/logo.png" alt="" className="cs-brand-logo" />
                 {!compact && (
                     <span className="cs-brand-copy">
-                        <span className="cs-brand-name">CyberStrike<span>AI</span></span>
+                        <span className="cs-brand-name">Dragon<span>AI</span></span>
                         {version && <span id={versionId} className="cs-brand-version" dir="ltr"
                             title={`${t('header.version', null, '当前版本')} ${version}`}>{version}</span>}
                     </span>

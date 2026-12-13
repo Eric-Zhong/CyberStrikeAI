@@ -292,7 +292,9 @@ uv pip install --python venv/bin/python -r requirements.txt
 
 ## 5. 长期运行：systemd 托管
 
-源码/二进制方式部署若需要开机自启、崩溃恢复与日志托管，使用 systemd。示例（`/etc/systemd/system/cyberstrikeai.service`）：
+源码/二进制方式部署若需要开机自启、崩溃恢复与日志托管，使用 systemd。unit 文件保存路径为 `/etc/systemd/system/cyberstrikeai.service`。以下给两套示例，按你的目录和运行用户二选一，二选一后把内容写入该文件。
+
+**示例 1 — 推荐：安装到 `/opt`，用专用用户运行**
 
 ```ini
 [Unit]
@@ -315,13 +317,40 @@ RestartSec=5
 WantedBy=multi-user.target
 ```
 
+**示例 2 — 源码直接放在 `/root` 下（以 root 运行）**
+
+适用于源码位于 `/root/git/CyberStrikeAI`、venv 在 `/root/git/CyberStrikeAI/venv/bin`、二进制为 `/root/git/CyberStrikeAI/cyberstrike-ai` 的情形。`/root` 默认权限 `700`，普通用户无法进入，因此这里不写 `User=`（systemd 默认以 root 运行）：
+
+```ini
+[Unit]
+Description=CyberStrikeAI
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/root/git/CyberStrikeAI
+Environment=GIN_MODE=release
+Environment=HOME=/root
+Environment=PATH=/root/git/CyberStrikeAI/venv/bin:/root/.nvm/versions/node/v24.24.0/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=/root/git/CyberStrikeAI/cyberstrike-ai -config /root/git/CyberStrikeAI/config.yaml
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
+```
+
+> 以 root 运行能省去权限调整，但服务被攻破时影响面更大。条件允许时优先用示例 1：把目录移到 `/opt`、`chown -R csai:csai /opt/CyberStrikeAI`，再按示例 1 配置。
+
 要点：
 
-- `WorkingDirectory` 与 `-config` 都指向实际安装目录；相对路径（`data/`、`chat_uploads/` 等）均以配置目录为基准解析。
-- `PATH` 必须包含 `node` 所在目录：服务启动时会拉起 Pi Worker，Node.js 不在 `PATH` 会直接失败。用 `which node` 查实际路径后填入。
-- `PATH` 还应把 `venv/bin` **放在最前**：`tools/` 下大量工具配方是 `command: "python3"`（如 `dnslog.yaml`、`http-framework-test.yaml`），systemd 不会自动 `activate` 虚拟环境。若不前置 venv 的 bin，这些工具会走系统 `python3`，找不到装在 venv 里的依赖。用 uv 管理 Python 时同样适用（venv 目录名仍是 `venv/`）。
-- 二进制需要可执行权限；数据目录需对运行用户可写。
-- 使用普通用户运行，不要长期以 root 提供服务。
+- `WorkingDirectory` 与 `-config` 都指向实际安装目录；相对路径（`data/`、`chat_uploads/` 等）均以配置目录为基准解析。你的环境对应 `/root/git/CyberStrikeAI`。
+- `PATH` 必须包含 `node` 所在目录：服务启动时会拉起 Pi Worker，Node.js 不在 `PATH` 会直接失败。用 `command -v node` 查实际路径后填入。**nvm 的情况要特别注意**：`~/.bashrc` 里的 nvm 加载脚本 systemd 读不到，必须把 nvm 的 node `bin` 目录以绝对路径写进 `Environment=PATH`（示例 2 已按 `/root/.nvm/versions/node/v24.24.0/bin` 填好）。日后用 `nvm install` 升级 Node 后，目录名里的版本号会变，记得同步更新 unit 里的 PATH。刚才 `.bashrc` 中 `NVM_DIR="$HOME/.nvm"` 的写法在 systemd 下也不会被展开，别直接照抄到 unit。
+- `PATH` 应把 `venv/bin` **放在最前**：`tools/` 下大量工具配方是 `command: "python3"`（如 `dnslog.yaml`、`http-framework-test.yaml`），systemd 不会自动 `activate` 虚拟环境。若不前置 venv 的 bin，这些工具会走系统 `python3`，找不到装在 venv 里的依赖。用 uv 管理 Python 时同样适用（venv 目录名仍是 `venv/`）。
+- `PATH` 里不必放 `/usr/local/go/bin`：Go 只在构建/一键更新时用到，服务运行期不需要。
+- 二进制需要可执行权限；数据目录需对运行用户可写。示例 2 以 root 运行时天然满足。
+- 服务只读配置，写 `data/`、`chat_uploads/`、`log/`、`tmp/` 等目录，确保这些路径可写。
 
 启用：
 
