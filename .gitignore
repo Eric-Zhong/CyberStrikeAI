@@ -87,3 +87,4 @@ desktop.ini
 # Worktrees may reuse dependency directories through local symlinks.
 /runtime/pi/node_modules
 /web/frontend/node_modules
+web/static/app/assets/*
