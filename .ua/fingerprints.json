@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
-  "gitCommitHash": "ec9be46fe83e09d2996067443133d697a9689b0d",
-  "generatedAt": "2026-12-12T14:51:23.711Z",
+  "gitCommitHash": "deb16ca973ae9b85c2d0efbd6557587c709f158c",
+  "generatedAt": "2026-12-13T04:20:37.204Z",
   "files": {
     ".dockerignore": {
       "filePath": ".dockerignore",
@@ -141420,7 +141420,7 @@
     },
     "web/frontend/src/layout/AppLayout.jsx": {
       "filePath": "web/frontend/src/layout/AppLayout.jsx",
-      "contentHash": "f531e2ef0023edc0a7b08de914e72fab1ee898c7d904a4ad1f5b16f57df012d7",
+      "contentHash": "c94f22b613db2d7692c760cf7454d365077066af38fba43c08c71a4df4bcd8e8",
       "functions": [
         {
           "name": "useIsMobile",
@@ -142116,7 +142116,7 @@
     },
     "web/frontend/src/lib/nav.js": {
       "filePath": "web/frontend/src/lib/nav.js",
-      "contentHash": "f0b99ed696111b1b49f4cf55a2f89a9e7c3f4f82d43e67da7c503efdd972c355",
+      "contentHash": "8560d8f18d224f138153ec13ed77e475d112f50c79e0b720dab9717f2bfbb686",
       "functions": [
         {
           "name": "findPage",
@@ -142161,7 +142161,7 @@
         "findPage",
         "DEFAULT_PAGE"
       ],
-      "totalLines": 104,
+      "totalLines": 107,
       "hasStructuralAnalysis": true
     },
     "web/frontend/src/lib/project-options.js": {

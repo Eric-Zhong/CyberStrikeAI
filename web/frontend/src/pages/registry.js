@@ -3,6 +3,9 @@ import { lazy } from 'react';
 
 export const PAGES = {
     dashboard: lazy(() => import('./dashboard')),
+    dashboard2: lazy(() => import('./dashboard')),
+    dashboard3: lazy(() => import('./dashboard')),
+    dashboard4: lazy(() => import('./dashboard')),
     chat: lazy(() => import('./chat')),
     'deep-assessments': lazy(() => import('./deep-assessments')),
     hitl: lazy(() => import('./hitl')),

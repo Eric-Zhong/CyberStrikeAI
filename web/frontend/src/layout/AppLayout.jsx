@@ -305,7 +305,7 @@ export default function AppLayout() {
     }, [location.pathname, page?.parent]);
 
     useEffect(() => {
-        document.title = `${page ? t(page.i18n, null, page.fallback) : '工作台'} · CyberStrikeAI`;
+        document.title = `${page ? t(page.i18n, null, page.fallback) : '工作台'} · DragonAI`;
     }, [page, t]);
 
     const onSelect = ({ itemKey }) => {

@@ -29,8 +29,8 @@
       "GitHub Actions"
     ],
     "description": "CyberStrikeAI is an open-source cybersecurity agent workbench built with Go and Pi, featuring a React and Semi Design frontend. It unifies interactive security chat, goal-driven Deep Assessments, and list-driven Batch Tasks so security agents can orchestrate tools and record structured, verifiable execution evidence. Note: this project has over 100 source files; consider scoping analysis to a subdirectory for faster results.",
-    "analyzedAt": "2026-12-12T14:51:10.588Z",
-    "gitCommitHash": "ec9be46fe83e09d2996067443133d697a9689b0d"
+    "analyzedAt": "2026-12-13T04:20:37.074Z",
+    "gitCommitHash": "deb16ca973ae9b85c2d0efbd6557587c709f158c"
   },
   "nodes": [
     {
@@ -568884,69 +568884,6 @@
       "weight": 0.7
     },
     {
-      "source": "file:web/frontend/src/layout/AppLayout.jsx",
-      "target": "file:web/frontend/src/components/RobotAlerts.jsx",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:web/frontend/src/layout/AppLayout.jsx",
-      "target": "file:web/frontend/src/components/hooks.js",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:web/frontend/src/layout/AppLayout.jsx",
-      "target": "file:web/frontend/src/components/ui.jsx",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:web/frontend/src/layout/AppLayout.jsx",
-      "target": "file:web/frontend/src/lib/auth.jsx",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:web/frontend/src/layout/AppLayout.jsx",
-      "target": "file:web/frontend/src/lib/format.js",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:web/frontend/src/layout/AppLayout.jsx",
-      "target": "file:web/frontend/src/lib/http.js",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:web/frontend/src/layout/AppLayout.jsx",
-      "target": "file:web/frontend/src/lib/i18n.jsx",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:web/frontend/src/layout/AppLayout.jsx",
-      "target": "file:web/frontend/src/lib/nav.js",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:web/frontend/src/layout/AppLayout.jsx",
-      "target": "file:web/frontend/src/lib/theme.jsx",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
       "source": "file:web/frontend/src/layout/LoginPage.jsx",
       "target": "file:web/frontend/src/lib/auth.jsx",
       "type": "imports",
@@ -616125,6 +616062,78 @@
       "type": "calls",
       "direction": "forward",
       "weight": 0.8
+    },
+    {
+      "source": "file:web/frontend/src/layout/AppLayout.jsx",
+      "target": "file:web/frontend/src/components/RobotAlerts.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:web/frontend/src/layout/AppLayout.jsx",
+      "target": "file:web/frontend/src/components/hooks.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:web/frontend/src/layout/AppLayout.jsx",
+      "target": "file:web/frontend/src/components/ui.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:web/frontend/src/layout/AppLayout.jsx",
+      "target": "file:web/frontend/src/lib/auth.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:web/frontend/src/layout/AppLayout.jsx",
+      "target": "file:web/frontend/src/lib/format.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:web/frontend/src/layout/AppLayout.jsx",
+      "target": "file:web/frontend/src/lib/http.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:web/frontend/src/layout/AppLayout.jsx",
+      "target": "file:web/frontend/src/lib/i18n.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:web/frontend/src/layout/AppLayout.jsx",
+      "target": "file:web/frontend/src/lib/nav.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:web/frontend/src/layout/AppLayout.jsx",
+      "target": "file:web/frontend/src/lib/theme.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
     }
   ],
   "layers": [

@@ -6157,7 +6157,7 @@
     {
       "path": "web/frontend/src/lib/nav.js",
       "language": "javascript",
-      "sizeLines": 103,
+      "sizeLines": 106,
       "fileCategory": "code"
     },
     {
@@ -7554,7 +7554,7 @@
     }
   ],
   "totalFiles": 1254,
-  "filteredByIgnore": 475,
+  "filteredByIgnore": 496,
   "estimatedComplexity": "very-large",
   "importMap": {
     ".dockerignore": [],
@@ -59641,5 +59641,6 @@
       "web/frontend/src/pages/workflows/helpers.js"
     ],
     "web/frontend/src/styles/app.css": []
-  }
+  },
+  "contentDigest": "8848e191ca8a2e01bab6d06421ea3b425f5070e01e077ec49dad8efd4f34bc5c"
 }

@@ -4,14 +4,15 @@
 import {
     IconApps, IconArticle, IconBolt, IconBook, IconBranch, IconBriefcase, IconCheckList,
     IconComment, IconFlag, IconFolder, IconHome, IconLock, IconPuzzle,
-    IconServer, IconSetting, IconShield, IconTerminal, IconUser, IconUserGroup
+    IconServer, IconSetting, IconShield, IconTerminal, IconUser, IconUserGroup,
+    IconDesktop, IconRestore, IconVerify
 } from '@douyinfe/semi-icons';
 
 export const NAV_TREE = [
     { id: 'dashboard', i18n: 'nav.dashboard', fallback: '仪表盘', icon: IconHome },
-    { id: 'dashboard2', i18n: 'nav.dashboard', fallback: '仪表盘', icon: IconHome },
-    { id: 'dashboard3', i18n: 'nav.dashboard', fallback: '仪表盘', icon: IconHome },
-    { id: 'dashboard4', i18n: 'nav.dashboard', fallback: '仪表盘', icon: IconHome },
+    { id: 'dashboard2', i18n: 'nav.dashboard2', fallback: '仪表盘', icon: IconVerify },
+    { id: 'dashboard3', i18n: 'nav.dashboard3', fallback: '仪表盘', icon: IconRestore },
+    { id: 'dashboard4', i18n: 'nav.dashboard4', fallback: '仪表盘', icon: IconDesktop},
     { id: 'chat', i18n: 'nav.chat', fallback: '对话', icon: IconComment },
     { id: 'deep-assessments', i18n: 'nav.deepAssessments', fallback: '深度测评', icon: IconArticle },
     {
@@ -90,7 +91,7 @@ export const NAV_TREE = [
 ];
 
 export const NAV_SECTIONS = [
-    { id: 'workspace', i18n: 'nav.groupWorkspace', fallback: '工作台', pages: ['dashboard', 'chat', 'deep-assessments', 'security'] },
+    { id: 'workspace', i18n: 'nav.groupWorkspace', fallback: '工作台', pages: ['dashboard','dashboard2','dashboard3','dashboard4', 'chat', 'deep-assessments', 'security'] },
     { id: 'operations', i18n: 'nav.groupOperations', fallback: '安全作业', pages: ['projects', 'assets', 'vulnerabilities', 'tasks', 'workflows', 'webshell', 'c2', 'chat-files'] },
     { id: 'capabilities', i18n: 'nav.groupCapabilities', fallback: '能力中心', pages: ['plugin-hub', 'mcp', 'knowledge', 'skills', 'agents', 'roles'] },
     { id: 'platform', i18n: 'nav.groupPlatform', fallback: '平台管理', pages: ['platform-rbac', 'settings', 'api-docs'] }
